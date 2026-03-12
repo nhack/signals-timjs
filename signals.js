@@ -1,15 +1,14 @@
 const countEl = document.querySelector("#count");
 const doubleEl = document.querySelector("#double");
 
+let currentEffect = undefined;
+
 function createSignal(initialValue) {
     let value = initialValue;
     const subscribers = new Set();
 
-    function subscribe(fn) {
-        subscribers.add(fn);
-    }
-
     function get() {
+        currentEffect && subscribers.add(currentEffect);
         return value;
     }
 
@@ -18,19 +17,27 @@ function createSignal(initialValue) {
         subscribers.forEach(fn => fn());
     }
 
-    return {get, set, subscribe};
+    return {get, set};
 }
 
-const count = createSignal(undefined);
-let double = undefined;
+function effect(fn) {
+    currentEffect = fn;
+    fn();
+    currentEffect = undefined;
+}
 
-count.subscribe(() => {
-    double = 2 * count.get();
+const count = createSignal(0);
+let double = 0;
+
+effect(() => {
     countEl.textContent = String(count.get());
+});
+
+effect(() => {
+    double = 2 * count.get();
     doubleEl.textContent = String(double);
 });
 
-count.set(0);
 document.querySelector("#inc").addEventListener("click", () => {
     count.set(count.get() + 1);
 });
