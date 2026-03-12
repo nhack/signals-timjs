@@ -8,13 +8,13 @@ const doubleEl = document.querySelector("#double");
 doubleEl.textContent = String(double);
 
 document.querySelector("#inc").addEventListener("click", () => {
-    count++;
+    count = count + 1;
     countEl.textContent = String(count);
     double = 2 * count;
     doubleEl.textContent = String(double);
 });
 document.querySelector("#dec").addEventListener("click", () => {
-    count--;
+    count = count - 1;
     countEl.textContent = String(count);
     double = 2 * count;
     doubleEl.textContent = String(double);
