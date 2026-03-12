@@ -1,35 +1,23 @@
-function createSignal(initialValue) {
-    let value = initialValue;
-    const subscribers = new Set();
-
-    function get() {
-        return value;
-    }
-
-    function set(newValue) {
-        value = newValue;
-        subscribers.forEach(fn => fn());
-    }
-
-    function subscribe(fn) {
-        subscribers.add(fn);
-        return () => subscribers.delete(fn);
-    }
-
-    return {get, set, subscribe};
-}
-
-const count = createSignal(0);
-
-count.subscribe(() => console.log(count.get()));
-
-count.set(1);
-count.set(2);
-count.set(3);
+let count = 0;
+let double = 2 * count;
 
 const countEl = document.querySelector("#count");
-countEl.textContent = String(count.get());
-count.subscribe(() => countEl.textContent = String(count.get()));
+countEl.textContent = String(count);
 
-document.querySelector("#inc").addEventListener("click", () => count.set(count.get() + 1));
-document.querySelector("#dec").addEventListener("click", () => count.set(count.get() - 1));
+const doubleEl = document.querySelector("#double");
+doubleEl.textContent = String(double);
+
+document.querySelector("#inc").addEventListener("click", () => {
+    count++;
+    countEl.textContent = String(count);
+    double = 2 * count;
+    doubleEl.textContent = String(double);
+});
+document.querySelector("#dec").addEventListener("click", () => {
+    count--;
+    countEl.textContent = String(count);
+    double = 2 * count;
+    doubleEl.textContent = String(double);
+});
+
+
