@@ -26,16 +26,21 @@ function effect(fn) {
     currentEffect = undefined;
 }
 
+function computed(fn) {
+    const result = createSignal(fn());
+    effect(() => result.set(fn()));
+    return {get: result.get};
+}
+
 const count = createSignal(0);
-let double = 0;
+const double = computed(() => 2 * count.get());
 
 effect(() => {
     countEl.textContent = String(count.get());
 });
 
 effect(() => {
-    double = 2 * count.get();
-    doubleEl.textContent = String(double);
+    doubleEl.textContent = String(double.get());
 });
 
 document.querySelector("#inc").addEventListener("click", () => {
